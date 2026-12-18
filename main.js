@@ -30,7 +30,7 @@ document.querySelectorAll('[data-copy]').forEach(el=>el.onclick=()=>copy(el.data
 $('share').onclick=async()=>{
  const url=$('copy').dataset.copy;
  if(navigator.share){
-   try{await navigator.share({title:'定点助手 0.2.3 · iPhone 安装',url});return;}
+   try{await navigator.share({title:'定点助手 · iPhone 下载与配对',url});return;}
    catch(e){if(e.name==='AbortError')return;}
  }
  await copy(url);
@@ -38,3 +38,21 @@ $('share').onclick=async()=>{
 [['pc','pcTip'],['alt','phoneTip'],['ss','phoneTip'],['installVPN','vpnTip']].forEach(([id,tip])=>{
   $(id).addEventListener('click',()=>$(tip).hidden=false);
 });
+function chooseSigner(canInstall){
+ $('onlyvpn').setAttribute('aria-pressed',String(!canInstall));
+ $('ready').setAttribute('aria-pressed',String(canInstall));
+ $('intro').hidden=canInstall;
+ $('handoff').hidden=!canInstall;
+}
+$('onlyvpn').onclick=()=>chooseSigner(false);
+$('ready').onclick=()=>chooseSigner(true);
+$('guide').onclick=()=>setTab(false);
+$('betaInstall').onclick=()=>{$('btip').hidden=false;};
+function showBeta(){
+ if(location.hash==='#sidestore'){
+   chooseSigner(true); $('beta').scrollIntoView();
+ }
+ if(location.hash==='#renew')$('renew').open=true;
+}
+window.addEventListener('hashchange',showBeta);
+showBeta();

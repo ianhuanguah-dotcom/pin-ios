@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f8f9">
+<title>定点助手 0.2.3 · iPhone 安装</title>
+<meta name="description" content="下载定点助手 0.2.3。普通 iPhone 首次安装需要电脑签名，已设置 SideStore 的设备可以直接发起安装。">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><span class="brand">LocationBench</span><button data-share id="share" type="button"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>分享安装页</button></header>
+<section class="cover">
+<div class="head"><img src="icon.png" class="logo" alt="" width="108" height="108"><div><h1>定点助手</h1><div class="version">iPhone 版 <span>0.2.3</span></div></div></div>
+<p class="desc">收藏常用地点，在自己的 iPhone 上测试固定位置。</p>
+<div class="meta"><span>iOS 17.4 及以上</span><span>3.21 MB</span><span>未签名 IPA</span></div>
+</section>
+<nav><a href="#app">安装 App</a><a href="#vpn">回环 VPN</a><a id="pairlink" href="#pair">本机配对</a></nav>
+<section class="card" id="app">
+<h2>安装到 iPhone</h2>
+<div class="tabs" role="group" aria-label="选择安装方式">
+<button type="button" id="first" aria-pressed="true" aria-controls="fresh">首次安装</button>
+<button type="button" id="has" aria-pressed="false" aria-controls="phone">已装 SideStore 等</button>
+</div>
+<section id="fresh">
+<p>只装了小火箭？请先用电脑签名并为这台手机单独配对。0.2.3 是未签名安装包，下载后不能直接运行。配好后可在手机上使用。</p>
+<button id="copy" class="primary handheld" data-copy="https://ianhuanguah-dotcom.github.io/pin-ios/" type="button">复制安装页链接</button>
+<a class="primary desktop" id="pc" href="sideloadly:https://ianhuanguah-dotcom.github.io/pin-ios/LocationBench-0.2.3.ipa">用 Sideloadly 打开安装包</a>
+<div class="links"><a href="LocationBench-0.2.3.ipa" download="LocationBench-0.2.3.ipa" class="download">下载 IPA 文件</a><a href="https://sideloadly.io/" rel="noreferrer" target="_blank">获取 Sideloadly</a></div>
+<p id="pcTip" hidden class="hint" role="status">如未弹出程序，请先安装 Sideloadly，再将下载好的 IPA 拖入窗口。</p>
+<ol class="steps">
+<li><b>连接手机</b><p>电脑安装 <a href="https://sideloadly.io/" target="_blank" rel="noreferrer">Sideloadly</a> 及其要求的 Apple 驱动。用 USB 接入目标手机，解锁后在手机上信任这台电脑。</p></li>
+<li><b>签名并安装</b><p>在电脑上打开本页，点「用 Sideloadly 打开安装包」，或把下载好的 IPA 拖入程序。核对目标设备和账号，点 Start，在本机完成验证。</p></li>
+<li><b>在 iPhone 上确认</b><p>按系统提示前往「设置 › 通用 › VPN 与设备管理」，仅信任本次签名的本人账号。在「隐私与安全性」中开启开发者模式，按提示重启并确认。</p></li>
+</ol>
+</section>
+<section id="phone" hidden>
+<p class="note">小火箭是 VPN。下面的签名工具需要提前装好并登录，才能接收安装包。</p>
+<p>请在 iPhone 的 Safari 中打开本页。使用已完成账号登录、配对和回环配置的签名工具，在工具内确认安装。</p>
+<a class="primary mobileInstall" id="ss" href="sidestore://install?url=https%3A%2F%2Fianhuanguah-dotcom.github.io%2Fpin-ios%2FLocationBench-0.2.3.ipa">用 SideStore 安装</a>
+<a class="secondary mobileInstall" id="alt" href="altstore://install?url=https%3A%2F%2Fianhuanguah-dotcom.github.io%2Fpin-ios%2FLocationBench-0.2.3.ipa">用 AltStore Classic 安装</a>
+<p id="phoneTip" class="hint" role="status" hidden>没有打开签名工具？请下载 IPA，在签名工具「我的 App」中点 ＋，选择下载好的文件。</p>
+<div class="links"><a href="LocationBench-0.2.3.ipa" class="download" download="LocationBench-0.2.3.ipa">下载 IPA 文件</a><button data-copy="https://ianhuanguah-dotcom.github.io/pin-ios/LocationBench-0.2.3.ipa" type="button">复制 IPA 直链</button></div>
+<p>未配对的新设备还需要电脑生成本机配对文件。升级时请保留原 App，使用同一个 Apple 账号和 App 标识。</p>
+</section>
+</section>
+<section class="card vpn" id="vpn">
+<h2>小火箭与回环 VPN</h2>
+<p>小火箭负责网络连接。签名工具用 Apple 账号给安装包签名，让 iPhone 可以安装并启动 App。两者分工不同。</p>
+<details><summary>已用小火箭，怎样连接 SideStore？</summary><div>
+<p>本机测试使用 Shadowrocket 2.2.93 与 SideStore 0.7.0-alpha。请先确认「强制路由」和「包括所有网络」原本都已关闭。如果你依赖这些保护，请保留原设置。</p>
+<p>在 SideStore 的 Settings › User Customizations 中开启 EMProxy (WireGuard) Server。按提示重启 App。在小火箭「设置 › 其它」开启「包含路由 10.7.0.1/32」，再重连原 VPN。重连时网络会短暂中断。</p>
+<p>在 SideStore 的 Connection Config 中关闭 Use Local VPN 自动识别，手动指定 Device IP 为 <code>10.7.0.1</code>，RemotePair Port 留空，点 Confirm。在 Health Check 中确认 SideStore Ready 和 Pairing file Verified。</p>
+<p>这套组合只验证了 SideStore 配对连通。定点助手 0.2.3 没有内置 EMProxy，单独运行时建议用下方已测试的 Clash Mi 回环。两种 VPN 请分开使用。</p>
+</div></details>
+<h3>给定点助手配置回环</h3>
+<p>在 iPhone 上打开下方链接。先从 App Store 安装并打开一次 Clash Mi，再回到 Safari 导入配置。商店可用性取决于账号地区。</p>
+<a class="secondary" href="https://apps.apple.com/app/id6744321968" target="_blank" rel="noreferrer">在 App Store 获取 Clash Mi</a>
+<a class="primary" id="installVPN" href="clashmi://install-config?url=https%3A%2F%2Fianhuanguah-dotcom.github.io%2Fpin-ios%2FLocationBench-Loopback.yaml&amp;name=LocationBench-Loopback&amp;overwrite=false&amp;xhwid=false">用 Clash Mi 导入回环配置</a>
+<div class="links"><a href="LocationBench-Loopback.yaml" download="LocationBench-Loopback.yaml">下载配置文件</a><button data-copy="https://ianhuanguah-dotcom.github.io/pin-ios/LocationBench-Loopback.yaml" type="button">复制配置地址</button></div>
+<p id="vpnTip" role="status" hidden class="hint">未跳转时，复制上面的配置地址。在 Clash Mi 新增一份配置并从 URL 导入，也可以导入下载好的 YAML 文件。</p>
+<p>选中新的 LocationBench-Loopback 配置并连接。首次使用请在系统提示中确认添加 VPN。这个配置只做本机回环，其余流量直连，可能断开原有 VPN。请保留原配置。</p>
+</section>
+<section class="after">
+<h2>安装后，还要做什么？</h2>
+<details id="pair"><summary>为这台手机单独配对</summary>
+<div><p>每台 iPhone 都需要自己的远程配对文件。结束当前定位测试，只连接目标手机。已经在定点助手中导入有效配对的手机可跳过。</p>
+<p>在受信任的 Windows 电脑上打开「Apple 设备」，选择该 iPhone，在「通用」中勾选「接入 Wi-Fi 时显示此 iPhone」并应用。</p>
+<p>从 <a href="https://github.com/jkcoxson/idevice/releases/tag/v0.1.68" target="_blank" rel="noreferrer">idevice 官方发布页</a>下载 <code>idevice-tools-windows-v0.1.68.zip</code>，校验文件后解压到本机非同步目录。请在解压后的工具目录里打开 PowerShell，一次只接一台手机。</p>
+<p class="small">Windows 工具包 SHA-256</p><code class="hash">1c15e627652db1bc7c68f3d32675be07238b75282b510cd5828e9f4bec692a2f</code>
+<p>用以下命令确认只有目标 USB 设备。若显示多台或无法确认，请先断开其他设备。</p>
+<pre>.\idevice_id.exe</pre>
+<p>确认后，在没有旧配对文件的目录中生成并验证本机配对。</p>
+<pre>.\idevice-tools.exe remotepairing_lockdown pair locationbench rppairing.plist
+.\idevice-tools.exe remotepairing_lockdown verify rppairing.plist locationbench</pre>
+<p>验证通过后，在「Apple 设备 › 文件 › 定点助手」中传入 <code>rppairing.plist</code>，不要改名。在手机打开「定点助手 › 连接设置 › 导入电脑传来的配对文件」。</p>
+<p><b>文件内含私钥。</b>请勿发给别人、上传网盘或借用另一台手机的配对。确认已存入本机后，删除电脑及手机上的临时副本。</p></div></details>
+<details><summary>连接本机回环并检查服务</summary><div><p>使用可信 Wi-Fi，允许定点助手访问本地网络。用兼容的回环 VPN 将 <code>10.7.0.1</code> 指向手机自身。若已用 Clash Mi，可新建独立的本地配置，保留原配置。</p><pre>mode: rule
+tun:
+  enable: true
+  loopback-address:
+    - 10.7.0.1
+rules:
+  - MATCH,DIRECT</pre>
+<p>此示例让其他流量直接联网，可能取代当前 VPN。连接后点「检查连接」，看到「本机定位服务已连通」再使用。如需开发者映像，按 App 提示下载。检查本身不会修改定位。</p>
+<p>模拟位置可能影响地图等其他 App。仅在本人或已获授权的设备上测试，导航前请停止模拟并确认地图已恢复。</p></div></details>
+<details><summary>升级和续签</summary><div><p>免费 Apple 账号的签名通常 7 天到期。临近到期前，用原签名工具续签。先停止正在运行的定位任务，切勿直接删除原 App。遇到「Revoke Certificates」先停止，撤销证书可能影响其他手机。</p><p>本页仅提供下载和说明。若使用 SideStore，请先在「我的 App」手动刷新并核实到期日延长。登录报错时请先排除登录问题。<br>网页无需登录，也不会收集 Apple 密码、验证码或配对文件。请只在受信任的本机签名工具里完成身份验证。</p></div></details>
+<details><summary>安装包校验和开源许可</summary><div><p>版本 0.2.3 · 构建 5 · 3,209,479 字节</p><p class="small">IPA 文件 SHA-256</p><code class="hash">08de1c3bb42f13e9589e11a5e2451cacbebaec3f3475c75a02f9d4abc0797206</code><button type="button" data-copy="08de1c3bb42f13e9589e11a5e2451cacbebaec3f3475c75a02f9d4abc0797206">复制校验值</button><p>采用 <a href="https://github.com/Rockykln/locsim" target="_blank" rel="noreferrer">LocSim</a> 和 <a href="https://github.com/jkcoxson/idevice" target="_blank" rel="noreferrer">idevice</a> 的部分代码。依赖及版权信息见<a href="licenses.txt" target="_blank" rel="noreferrer">开源许可</a>。</p></div></details>
+</section>
+<div class="qr"><img src="install-qr.png" width="112" height="112" alt="安装页二维码"><div><strong>在其他设备上打开</strong><p>用手机相机扫码，或复制链接到电脑。</p><button type="button" data-copy="https://ianhuanguah-dotcom.github.io/pin-ios/">复制安装页链接</button></div></div>
+<footer>定点助手 · iPhone 版 <a href="licenses.txt" target="_blank" rel="noreferrer">开源许可</a></footer>
+</main>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<script src="main.js"></script>
+</body></html>

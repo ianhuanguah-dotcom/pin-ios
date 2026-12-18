@@ -1,0 +1,9 @@
+# Use a separate local-only profile. All other connections go direct.
+# Reference: https://github.com/StikDebug/StikDebug/blob/main/loopback.yaml
+mode: rule
+tun:
+  enable: true
+  loopback-address:
+    - 10.7.0.1
+rules:
+  - MATCH,DIRECT
